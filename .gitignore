@@ -1,0 +1,13 @@
+.vscode
+venv
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.idea/
+*.log
+coverage/
+dist/
+build/
+*.egg-info/
+audio_recordings/
