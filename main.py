@@ -41,7 +41,6 @@ async def websocket_endpoint(websocket: WebSocket):
             
             if initial_time and current_time - initial_time > 5:
                 print("\n[INFO] Tempo máximo de gravação atingido (5 segundos). Finalizando...")
-                break
 
             # --- CASO 1: ÁUDIO (BYTES) ---
             if "bytes" in data:
@@ -70,6 +69,7 @@ async def websocket_endpoint(websocket: WebSocket):
                 
     except WebSocketDisconnect:
         print("\nCliente desconectado.")
+        
     except Exception as e:
         print(f"\nErro inesperado: {e}")
     finally:
@@ -78,6 +78,7 @@ async def websocket_endpoint(websocket: WebSocket):
         if wav_file:
             wav_file.close()
             print(f"\n[ARQUIVO] Arquivo de áudio salvo e fechado: {filename}")
+            
             
 @app.websocket("/123ws")
 async def audio_websocket(websocket: WebSocket):
