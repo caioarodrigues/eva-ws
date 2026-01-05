@@ -1,9 +1,9 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-import datetime, uvicorn, json, os, wave
+import datetime, uvicorn, json, os, wave, time
 from vosk import Model, KaldiRecognizer
 from fastapi.middleware.cors import CORSMiddleware
 
-SAMPLE_RATE = 44100
+SAMPLE_RATE = 16000
 AUDIO_DIR = "audio_recordings"
 os.makedirs(AUDIO_DIR, exist_ok=True)
 model = Model("models/vosk-model-en-us-0.22-lgraph")
@@ -22,7 +22,7 @@ async def websocket_endpoint(websocket: WebSocket):
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
 
-    # Inicializa o Vosk informando que o áudio virá em 44100Hz
+    # Inicializa o Vosk informando que o áudio virá em 16000Hz
     rec = KaldiRecognizer(model, SAMPLE_RATE)
     
     # Variáveis de controle de gravação
@@ -34,8 +34,14 @@ async def websocket_endpoint(websocket: WebSocket):
     filename = os.path.join(AUDIO_DIR, f"rec_{timestamp}.wav")
 
     try:
+        initial_time = None
         while True:
             data = await websocket.receive()
+            current_time = time.time()
+            
+            if initial_time and current_time - initial_time > 5:
+                print("\n[INFO] Tempo máximo de gravação atingido (5 segundos). Finalizando...")
+                break
 
             # --- CASO 1: ÁUDIO (BYTES) ---
             if "bytes" in data:
@@ -57,6 +63,7 @@ async def websocket_endpoint(websocket: WebSocket):
                 if not receiving_audio:
                     print("[AUDIO] Processando e Gravando...", end="", flush=True)
                     receiving_audio = True
+                    initial_time = time.time()
                 else:
                     # Print minimalista para indicar fluxo
                     pass 
