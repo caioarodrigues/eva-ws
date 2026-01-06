@@ -1,4 +1,5 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from fastapi.websockets import WebSocketState
 import datetime, uvicorn, json, os, wave, time
 from vosk import Model, KaldiRecognizer
 from fastapi.middleware.cors import CORSMiddleware
@@ -37,14 +38,20 @@ async def websocket_endpoint(websocket: WebSocket):
         initial_time = None
         while True:
             data = await websocket.receive()
-            current_time = time.time()
-            
-            if initial_time and current_time - initial_time > 5:
-                print("\n[INFO] Tempo máximo de gravação atingido (5 segundos). Finalizando...")
 
-            # --- CASO 1: ÁUDIO (BYTES) ---
-            if "bytes" in data:
+            if "bytes" in data:                
                 audio_chunk = data["bytes"]
+                current_time = time.time()
+
+                if initial_time is None:
+                    initial_time = time.time()
+
+                if current_time - initial_time >= 5:
+                    print("\n[INFO] Tempo máximo de gravação atingido (5 segundos). Finalizando...")
+                    await websocket.close()
+                    initial_time = None
+                    
+                    break
 
                 # 1. Lógica de Persistência (Salvar em Disco)
                 if wav_file is None:
@@ -58,26 +65,22 @@ async def websocket_endpoint(websocket: WebSocket):
                 # Escreve o pedaço atual no disco
                 wav_file.writeframes(audio_chunk)
 
-                # 2. Feedback Visual
                 if not receiving_audio:
                     print("[AUDIO] Processando e Gravando...", end="", flush=True)
                     receiving_audio = True
-                    initial_time = time.time()
                 else:
-                    # Print minimalista para indicar fluxo
-                    pass 
+                    print(".", end="", flush=True)
                 
     except WebSocketDisconnect:
         print("\nCliente desconectado.")
-        
     except Exception as e:
         print(f"\nErro inesperado: {e}")
     finally:
-        # --- LIMPEZA ---
         # Fecha o arquivo WAV corretamente se ele estiver aberto
         if wav_file:
             wav_file.close()
             print(f"\n[ARQUIVO] Arquivo de áudio salvo e fechado: {filename}")
+            wav_file = None
             
             
 @app.websocket("/123ws")

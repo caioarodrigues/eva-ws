@@ -11,3 +11,4 @@ dist/
 build/
 *.egg-info/
 audio_recordings/
+recorded_audio
