@@ -21,3 +21,5 @@ urllib3==2.6.2
 uvicorn==0.40.0
 vosk==0.3.45
 websockets==15.0.1
+joblib==1.4.2
+scikit-learn==1.6.1

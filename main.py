@@ -1,16 +1,19 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-from fastapi.websockets import WebSocketState
 import datetime, uvicorn, json, os, wave, time
 from vosk import Model, KaldiRecognizer
 from fastapi.middleware.cors import CORSMiddleware
+from ml.text_processor import TextProcessor
 
 SAMPLE_RATE = 16000
 AUDIO_DIR = "audio_recordings"
 os.makedirs(AUDIO_DIR, exist_ok=True)
-model = Model("models/vosk-model-en-us-0.22-lgraph")
+model = Model("ml/models/vosk-model-en-us-0.22-lgraph")
 rec = KaldiRecognizer(model, SAMPLE_RATE)
 app = FastAPI()
 last_wav_file: str
+tp = TextProcessor()
+
+tp.train()
 
 app.add_middleware(
     CORSMiddleware,
@@ -83,11 +86,12 @@ async def receive_audio(websocket: WebSocket):
 @app.get("/get-last-transcription")
 async def get_last_transcription():
     global last_wav_filename, SAMPLE_RATE, model
-    wf = wave.open("audio_recordings/rec_20260106_104631.wav", "rb")
+    #wf = wave.open(last_wav_filename, "rb")
+    wf = wave.open("audio_recordings/rec_20260106_111121.wav", "rb")
     rec = KaldiRecognizer(model, wf.getframerate())
-    
-    try:
+    results = []
 
+    try:
         while True:
                 audio_data = wf.readframes(SAMPLE_RATE)
                 
@@ -96,33 +100,20 @@ async def get_last_transcription():
                     break
 
                 if rec.AcceptWaveform(audio_data):
-                    print(json.loads(rec.Result()))                    
+                    result = json.loads(rec.Result())
+                    processed_text = tp.process_text(result["text"]) # extrai o campo "text" do resultado da transcrição
+                    refined_processed_text = tp.get_refined_processed_text(processed_text)
+                    
+                    print(f"\n[TRANSCRIÇÃO] Texto: {result['text']}")
+                    print("[PROCESSAMENTO] Resultado:", processed_text)
+                    print(f"[PROCESSAMENTO REFINADO] Resultado: {refined_processed_text}")
+                    results.append(result)
     except WebSocketDisconnect:
         print("\nCliente desconectado")
     except Exception as e:
         print(f"\nErro: {e}")
     finally:
-        return json.loads(rec.FinalResult())
-
-        
-#@app.websocket("/ws")
-#async def websocket_endpoint(websocket: WebSocket):
-#    # Aceita a conexão vinda do ESP32
-#    await websocket.accept()
-#    print(f"Cliente conectado: {websocket.client}")
-#    
-#    try:
-#        while True:
-#            # Espera receber texto (bloqueia até chegar algo)
-#            data = await websocket.receive_text()
-#            print(f"Mensagem recebida do ESP32: {data}")
-#            
-#            # Opcional: Enviar confirmação de volta ao ESP32
-#            # await websocket.send_text("Recebido pelo PC!")
-#            
-#    except WebSocketDisconnect:
-#        print("Cliente desconectado")
+        return results
 
 if __name__ == "__main__":
-    # '0.0.0.0' permite conexões de outros dispositivos na rede
     uvicorn.run(app, host="0.0.0.0", port=8888)

@@ -1,0 +1,3000 @@
+{
+  "text_examples": [
+
+  {
+    "text": "hit me with a joke",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "tell me something hilarious",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "got any funny ones",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i need a chuckle",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "turn on the basement light",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "light"
+    ]
+  },
+  {
+    "text": "i want the living room lights off",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "activate the patio bulb",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "bulb"
+    ]
+  },
+  {
+    "text": "switch off all the bulbs",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "bulbs"
+    ]
+  },
+  {
+    "text": "power on the kitchen leds",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "leds"
+    ]
+  },
+  {
+    "text": "get the temperature reading",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "temperature"
+    ]
+  },
+  {
+    "text": "what is the current heat reading",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "heat"
+    ]
+  },
+  {
+    "text": "check the thermometer status",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "thermometer"
+    ]
+  },
+  {
+    "text": "are the devices online",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "how are things looking with the lights",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "afternoon",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "good day to you",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "hello again",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i must be going",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "have a nice evening",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i'm off now",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "you've been very helpful thank you",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "cheers for that",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "that helps a lot",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "start playing music",
+    "intent": "control_playback",
+    "action": "play_music",
+    "entities": [
+      1,
+      "speaker"
+    ]
+  },
+  {
+    "text": "can you play a track",
+    "intent": "control_playback",
+    "action": "play_music",
+    "entities": [
+      1,
+      "speaker"
+    ]
+  },
+  {
+    "text": "i want the audio paused",
+    "intent": "control_playback",
+    "action": "stop_audio",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+
+  {
+    "text": "give me a good laugh",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "tell me a funny thing",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i want to smile",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "say a joke for me",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "do you know any jokes",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "make me feel better with a joke",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "tell a quick joke",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "tell a joke about computers",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      1,
+      "computers"
+    ]
+  },
+  {
+    "text": "can you tell me a humorous tale",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "entertain me with a joke",
+    "intent": "tell_joke",
+    "action": "speak_joke",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "turn on the patio lamp",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "lamp"
+    ]
+  },
+  {
+    "text": "switch on the office light",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "light"
+    ]
+  },
+  {
+    "text": "power up the bedroom leds",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "leds"
+    ]
+  },
+  {
+    "text": "light up the hallway",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "i need the garage lights on",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "turn off the dining room light",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "light"
+    ]
+  },
+  {
+    "text": "switch off the basement lamp",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "lamp"
+    ]
+  },
+  {
+    "text": "power down the backyard leds",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "leds"
+    ]
+  },
+  {
+    "text": "extinguish the kitchen light",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "light"
+    ]
+  },
+  {
+    "text": "kill the power to the study bulb",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "bulb"
+    ]
+  },
+  {
+    "text": "i want to turn off the temperature sensor",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "temperature sensor"
+    ]
+  },
+  {
+    "text": "enable the thermostat",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "thermostat"
+    ]
+  },
+  {
+    "text": "disable the thermometer",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "thermometer"
+    ]
+  },
+  {
+    "text": "what is the temp right now",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "temp"
+    ]
+  },
+  {
+    "text": "how cold is the room",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "temperature"
+    ]
+  },
+  {
+    "text": "what's the reading on the sensor",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "sensor"
+    ]
+  },
+  {
+    "text": "what's the current heat",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "heat"
+    ]
+  },
+  {
+    "text": "tell me the temperature of the house",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "temperature"
+    ]
+  },
+  {
+    "text": "is the living room light on",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "light"
+    ]
+  },
+  {
+    "text": "check the status of the kitchen lamp",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "lamp"
+    ]
+  },
+  {
+    "text": "are the leds in the bedroom working",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "leds"
+    ]
+  },
+  {
+    "text": "is the thermostat active",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "thermostat"
+    ]
+  },
+  {
+    "text": "what is the power status of the lights",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "is there any light on",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "light"
+    ]
+  },
+  {
+    "text": "tell me if the bulbs are off",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "bulbs"
+    ]
+  },
+  {
+    "text": "are the sensors active",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "sensors"
+    ]
+  },
+  {
+    "text": "how is the light system",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "light"
+    ]
+  },
+  {
+    "text": "how are you doing",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "what a nice day",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "how have you been",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i'm back",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i'm here",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "long time no see",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "good to talk to you",
+    "intent": "greetings",
+    "action": "speak_greeting",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "talk soon",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "cheerio for now",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i'm done for the day",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i'm signing off",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "wish you a great day",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "got to go now",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i must depart",
+    "intent": "bye",
+    "action": "speak_farewell",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i owe you thanks",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i am very thankful",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "you rock thanks",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i couldn't have done it without you",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "you're a lifesaver thanks",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "that was very kind of you",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "thank you for your service",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "that's perfect thank you",
+    "intent": "thanks",
+    "action": "acknowledge",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "start the music on the speakers",
+    "intent": "control_playback",
+    "action": "play_music",
+    "entities": [
+      1,
+      "speaker"
+    ]
+  },
+  {
+    "text": "i want to hear a song now",
+    "intent": "control_playback",
+    "action": "play_music",
+    "entities": [
+      1,
+      "speaker"
+    ]
+  },
+  {
+    "text": "resume the track",
+    "intent": "control_playback",
+    "action": "play_music",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "continue the music",
+    "intent": "control_playback",
+    "action": "play_music",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "play something good",
+    "intent": "control_playback",
+    "action": "play_music",
+    "entities": [
+      1,
+      "speaker"
+    ]
+  },
+  {
+    "text": "i want the song to stop",
+    "intent": "control_playback",
+    "action": "stop_audio",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "i need the volume off",
+    "intent": "control_playback",
+    "action": "stop_audio",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "mute the sound immediately",
+    "intent": "control_playback",
+    "action": "stop_audio",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+  {
+    "text": "turn off the speakers",
+    "intent": "control_playback",
+    "action": "stop_audio",
+    "entities": [
+      1,
+      "speaker"
+    ]
+  },
+  {
+    "text": "stop the speaker output",
+    "intent": "control_playback",
+    "action": "stop_audio",
+    "entities": [
+      1,
+      "speaker"
+    ]
+  },
+  {
+    "text": "i want all lights on in the kitchen",
+    "intent": "control_device",
+    "action": "turn_on",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "can you switch off the garage lights",
+    "intent": "control_device",
+    "action": "turn_off",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "check the status of the outdoor lights",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "what's the temp in the upstairs room",
+    "intent": "question",
+    "action": "check_temperature",
+    "entities": [
+      1,
+      "temp"
+    ]
+  },
+  {
+    "text": "i need to see the lights status",
+    "intent": "question",
+    "action": "check_status",
+    "entities": [
+      1,
+      "lights"
+    ]
+  },
+  {
+    "text": "end playback",
+    "intent": "control_playback",
+    "action": "stop_audio",
+    "entities": [
+      0,
+      "null"
+    ]
+  },
+    {
+      "text": "tell me a joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i want to hear something funny",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "make me laugh",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell a joke about lights",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "can you tell me a funny story",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i need a good laugh",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "say something humorous",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me something that will make me smile",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i could use a joke right now",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "share a funny joke with me",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "make me giggle",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me your best joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i want to hear a hilarious joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "can you crack a joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me a witty joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i'm feeling down tell me a joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "cheer me up with a joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "say something amusing",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me a clean joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i need some humor",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "make me chuckle",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me a pun",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "share your funniest joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i want to laugh out loud",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me a clever joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "can you be funny",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i need entertainment",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me a dad joke",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "make it funny",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "turn on the lights",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "switch on the lamp",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "power on the leds",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "leds"
+      ]
+    },
+    {
+      "text": "activate the bulb",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "turn the lights on",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "switch the lamp on",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "power the leds on",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "leds"
+      ]
+    },
+    {
+      "text": "enable the lighting",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "start the lights",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "boot up the lamp",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "fire up the leds",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "leds"
+      ]
+    },
+    {
+      "text": "light up the room",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "illuminate the space",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "brighten the area",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "turn on all lights",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "switch on everything",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "power on the temperature sensor",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "temperature sensor"
+      ]
+    },
+    {
+      "text": "activate the thermometer",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "temperature sensor"
+      ]
+    },
+    {
+      "text": "turn on the thermostat",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "temperature sensor"
+      ]
+    },
+    {
+      "text": "turn off the lights",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "switch off the lamp",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "power off the leds",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "leds"
+      ]
+    },
+    {
+      "text": "deactivate the bulb",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "turn the lights off",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "switch the lamp off",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "power the leds off",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "leds"
+      ]
+    },
+    {
+      "text": "disable the lighting",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "stop the lights",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "shut down the lamp",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "turn off the leds",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "leds"
+      ]
+    },
+    {
+      "text": "darken the room",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "dim the lights",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "cut the power",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "turn off all lights",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "switch off everything",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "power off the temperature sensor",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "temperature sensor"
+      ]
+    },
+    {
+      "text": "turn off the thermostat",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "temperature sensor"
+      ]
+    },
+    {
+      "text": "kill the lights",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "extinguish the lamp",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "shut off the bulb",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "turn everything off",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "tell me the current temperature",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "what's the temperature",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "how hot is it",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "what's the current temp",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "check the temperature reading",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "give me the temperature",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "what does the thermometer say",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "how warm is it today",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "what's the heat level",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "can you check the temperature",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "i need to know the temperature",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "show me the temp",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "tell me about the light status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "what's the status of the lights",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "are the lights on",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "check the light status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "what's the current light state",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "how are the lights doing",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "give me the light status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "show me the lighting status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "what's the lamp status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "are the bulbs working",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "check if the lights are on",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "what's the led status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "tell me about the room lighting",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "how bright is it",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "what's the illumination level",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "check the sensor status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "what's the device status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "are all systems working",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "give me a status report",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "how are things running",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "what's the current state",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "check all devices",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "show me system status",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "what's happening with the lights",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "is everything working properly",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "give me an update",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "what's the situation",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hello",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hi",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hey there",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "good morning",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "good afternoon",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "good evening",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "greetings",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hi there",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hello there",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hey",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "howdy",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "what's up",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "good day",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "morning",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "evening",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "afternoon",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "salutations",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hiya",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "how are you",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "how's it going",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "nice to see you",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "welcome",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hello friend",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hi friend",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hey buddy",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "goodbye",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "bye",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "see you later",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "farewell",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "take care",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "until next time",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "bye bye",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "see ya",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "catch you later",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "later",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "adios",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "au revoir",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "cheerio",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "so long",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "talk to you later",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "have a good day",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "have a great day",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "see you soon",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "until we meet again",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "goodbye for now",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "bye for now",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i'm leaving",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i have to go",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "time to go",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "gotta run",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you very much",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks a lot",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i appreciate it",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "much appreciated",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks so much",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you kindly",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i'm grateful",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks a bunch",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "many thanks",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you so much",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "appreciate it",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks for your help",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you for helping",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i'm thankful",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "cheers",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks mate",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you friend",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "much obliged",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks buddy",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you very kindly",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i owe you one",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "that's great thanks",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "play a music",
+      "intent": "control_playback",
+      "action": "play_music",
+      "entities": [
+        1,
+        "speaker"
+      ]
+    },
+    {
+      "text": "play a song",
+      "intent": "control_playback",
+      "action": "play_music",
+      "entities": [
+        1,
+        "speaker"
+      ]
+    },
+    {
+      "text": "stop the music",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "pause the audio",
+      "intent": "control_playback",
+      "action": "pause_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "stop playing",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "turn off the sound",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "stop the playback",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "pause the music",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "stop audio",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "kill the music",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "silence",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "mute",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "stop the track",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "pause playback",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "stop the song",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "turn off audio",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "stop sound",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "pause the track",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "stop media playback",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "end the music",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "cease audio",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "halt playback",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "could you please turn on the living room lights",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "i would like to switch off all the lamps",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "please power on the led strips in the kitchen",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "leds"
+      ]
+    },
+    {
+      "text": "can you help me turn off the bedroom lights",
+      "intent": "control_device",
+      "action": "turn_off",
+      "entities": [
+        1,
+        "lights"
+      ]
+    },
+    {
+      "text": "i need you to activate the temperature monitoring",
+      "intent": "control_device",
+      "action": "turn_on",
+      "entities": [
+        1,
+        "temperature sensor"
+      ]
+    },
+    {
+      "text": "i was wondering what the current temperature is",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "could you please check if the lights are working",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "i need to know the status of all lighting systems",
+      "intent": "question",
+      "action": "check_status",
+      "entities": [
+        1,
+        "light"
+      ]
+    },
+    {
+      "text": "would you mind telling me the room temperature",
+      "intent": "question",
+      "action": "check_temperature",
+      "entities": [
+        1,
+        "temperature"
+      ]
+    },
+    {
+      "text": "i'm having a bad day could you tell me something funny",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "would you mind sharing a joke to brighten my mood",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i could really use some humor right about now",
+      "intent": "tell_joke",
+      "action": "speak_joke",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "good to see you again",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "it's nice to talk to you",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "hope you're having a great day",
+      "intent": "greetings",
+      "action": "speak_greeting",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i really appreciate your help with this",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thank you so much for your assistance",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "that was exactly what i needed thanks",
+      "intent": "thanks",
+      "action": "acknowledge",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i think that's all for now goodbye",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "thanks for your help i'll talk to you later",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "have a wonderful rest of your day",
+      "intent": "bye",
+      "action": "speak_farewell",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "could you please stop the current audio playback",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "i need you to pause whatever is playing",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    },
+    {
+      "text": "would you mind stopping the music for a moment",
+      "intent": "control_playback",
+      "action": "stop_audio",
+      "entities": [
+        0,
+        "null"
+      ]
+    }
+  ],
+  "entities_examples": {
+    "light": [
+      "light",
+      "lights",
+      "lamp",
+      "lamps",
+      "bulb",
+      "bulbs"
+    ],
+    "led": [
+      "led",
+      "leds",
+      "strip",
+      "strips"
+    ],
+    "temperature_sensor": [
+      "temperature",
+      "sensor",
+      "thermometer",
+      "thermostat",
+      "temp",
+      "heat"
+    ]
+  }
+}
