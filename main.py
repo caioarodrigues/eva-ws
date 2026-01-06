@@ -107,7 +107,7 @@ async def get_last_transcription():
                     print(f"\n[TRANSCRIÇÃO] Texto: {result['text']}")
                     print("[PROCESSAMENTO] Resultado:", processed_text)
                     print(f"[PROCESSAMENTO REFINADO] Resultado: {refined_processed_text}")
-                    results.append(result)
+                    results.append(refined_processed_text)
     except WebSocketDisconnect:
         print("\nCliente desconectado")
     except Exception as e:
