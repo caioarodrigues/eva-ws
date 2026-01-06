@@ -8,7 +8,9 @@ SAMPLE_RATE = 16000
 AUDIO_DIR = "audio_recordings"
 os.makedirs(AUDIO_DIR, exist_ok=True)
 model = Model("models/vosk-model-en-us-0.22-lgraph")
+rec = KaldiRecognizer(model, SAMPLE_RATE)
 app = FastAPI()
+last_wav_file: str
 
 app.add_middleware(
     CORSMiddleware,
@@ -19,18 +21,13 @@ app.add_middleware(
 )
 
 @app.websocket("/ws")
-async def websocket_endpoint(websocket: WebSocket):
+async def receive_audio(websocket: WebSocket):
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
 
-    # Inicializa o Vosk informando que o áudio virá em 16000Hz
-    rec = KaldiRecognizer(model, SAMPLE_RATE)
-    
-    # Variáveis de controle de gravação
+    global last_wav_filename
     wav_file = None
     receiving_audio = False
-    
-    # Gera um nome de arquivo único baseado na data/hora
     timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
     filename = os.path.join(AUDIO_DIR, f"rec_{timestamp}.wav")
 
@@ -80,60 +77,34 @@ async def websocket_endpoint(websocket: WebSocket):
         if wav_file:
             wav_file.close()
             print(f"\n[ARQUIVO] Arquivo de áudio salvo e fechado: {filename}")
+            last_wav_filename = filename
             wav_file = None
             
-            
-@app.websocket("/123ws")
-async def audio_websocket(websocket: WebSocket):
-    await websocket.accept()
-    print(f"[AUDIO] Cliente conectado: {websocket.client}")
-
-    # Instancia o reconhecedor para esta conexão específica
-    rec = KaldiRecognizer(model, SAMPLE_RATE)
-    rec.SetWords(True)
-    rec.SetPartialWords(True)
-    # Flag para controlar o print de "Recebendo áudio"
-    receiving_audio = False
-
+@app.get("/get-last-transcription")
+async def get_last_transcription():
+    global last_wav_filename, SAMPLE_RATE, model
+    wf = wave.open("audio_recordings/rec_20260106_104631.wav", "rb")
+    rec = KaldiRecognizer(model, wf.getframerate())
+    
     try:
+
         while True:
-            # receive() genérico: aceita tanto texto quanto binário
-            data = await websocket.receive()
+                audio_data = wf.readframes(SAMPLE_RATE)
+                
+                if len(audio_data) == 0:
+                    print("\n[INFO] Fim do arquivo de áudio alcançado.")
+                    break
 
-            # CASO 1: Recebeu Texto (Ex: Botão pressionado sem áudio)
-            if "text" in data:
-                print(f"\n[MENSAGEM] Comando de texto recebido: {data['text']}")
-                receiving_audio = False # Reseta flag visual
-
-            # CASO 2: Recebeu Binário (Áudio PCM)
-            elif "bytes" in data:
-                try:
-                    audio_chunk = data["bytes"]
-                    if rec.AcceptWaveform(audio_chunk):
-                        result = json.loads(rec.Result())
-                        text = result.get("text", "")
-                        print(f"\n\n--> !!! TRANSCRIÇÃO FINAL: '{text}'\n")
-                    else:
-                        # Opcional: Resultados parciais (enquanto a pessoa ainda fala)
-                        partial = json.loads(rec.PartialResult())
-                        print(partial['partial'], end="\r")
-                    # Feedback visual para o usuário saber que o áudio está chegando
-                    # Imprime um ponto na mesma linha para não poluir o log
-                    if not receiving_audio:
-                        print("\n[AUDIO] Recebendo stream de áudio do ESP32...", end="", flush=True)
-                        receiving_audio = True
-                    else:
-                        # Imprime pontos para indicar fluxo de dados
-                        print(".", end="", flush=True)
-
-                except Exception as e:
-                    print(f"\n[ERRO] Ao processar áudio: {e}")
-                    receiving_audio = False # Reseta flag visual
+                if rec.AcceptWaveform(audio_data):
+                    print(json.loads(rec.Result()))                    
     except WebSocketDisconnect:
         print("\nCliente desconectado")
     except Exception as e:
         print(f"\nErro: {e}")
+    finally:
+        return json.loads(rec.FinalResult())
 
+        
 #@app.websocket("/ws")
 #async def websocket_endpoint(websocket: WebSocket):
 #    # Aceita a conexão vinda do ESP32
