@@ -12,8 +12,8 @@ rec = KaldiRecognizer(model, SAMPLE_RATE)
 app = FastAPI()
 last_wav_file: str
 tp = TextProcessor()
-
 tp.train()
+is_recording = False
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,62 +31,39 @@ async def receive_audio(websocket: WebSocket):
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
 
-    global last_wav_filename
-    wav_file = None
-    receiving_audio = False
-    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-    filename = os.path.join(AUDIO_DIR, f"rec_{timestamp}.wav")
-
+    global rec
+    
     try:
-        initial_time = None
         while True:
             data = await websocket.receive()
+            
+            if "text" in data:
+                command = data["text"]
+                print(f"\n[COMANDO RECEBIDO] {command}")
+                
+                if command == "stop_recording":
+                    print("\n[INFO] Comando de parada recebido. Finalizando gravação...")
 
+                    await websocket.close()
+                elif command == "start_recording":
+                    print("\n[INFO] Comando de início de gravação recebido.")
+                    
             if "bytes" in data:
                 audio_chunk = data["bytes"]
-                current_time = time.time()
 
-                if initial_time is None:
-                    initial_time = time.time()
-
-                if current_time - initial_time >= 5:
-                    print(
-                        "\n[INFO] Tempo máximo de gravação atingido (5 segundos). Finalizando..."
-                    )
-                    await websocket.close()
-                    initial_time = None
-
-                    break
-
-                # 1. Lógica de Persistência (Salvar em Disco)
-                if wav_file is None:
-                    print(f"\n[GRAVAÇÃO] Iniciando novo arquivo: {filename}")
-                    # Abre o arquivo .wav para escrita
-                    wav_file = wave.open(filename, "wb")
-                    wav_file.setnchannels(1)  # Mono
-                    wav_file.setsampwidth(2)  # 2 bytes (16-bit PCM)
-                    wav_file.setframerate(SAMPLE_RATE)
-
-                # Escreve o pedaço atual no disco
-                wav_file.writeframes(audio_chunk)
-
-                if not receiving_audio:
-                    print("[AUDIO] Processando e Gravando...", end="", flush=True)
-                    receiving_audio = True
-                else:
-                    print(".", end="", flush=True)
+                recording = rec.AcceptWaveform(audio_chunk)
+                
+                if recording:
+                    result = json.loads(rec.Result())
+                    print(f"\n[RECONHECIMENTO] Texto reconhecido: {result['text']}")
+            
 
     except WebSocketDisconnect:
-        print("\nCliente desconectado.")
+        print("\n[WebSocketDisconnect] Cliente desconectado.")
     except Exception as e:
         print(f"\nErro inesperado: {e}")
     finally:
-        # Fecha o arquivo WAV corretamente se ele estiver aberto
-        if wav_file:
-            wav_file.close()
-            print(f"\n[ARQUIVO] Arquivo de áudio salvo e fechado: {filename}")
-            last_wav_filename = filename
-            wav_file = None
+        pass
 
 
 @app.websocket("/ws/get-processed-audio")
