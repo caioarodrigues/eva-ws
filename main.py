@@ -13,7 +13,7 @@ app = FastAPI()
 last_wav_file: str
 tp = TextProcessor()
 tp.train()
-is_recording = False
+processed_audio_result = []
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,7 +31,7 @@ async def receive_audio(websocket: WebSocket):
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
 
-    global rec
+    global rec, processed_audio_result
     
     try:
         while True:
@@ -50,12 +50,17 @@ async def receive_audio(websocket: WebSocket):
                     
             if "bytes" in data:
                 audio_chunk = data["bytes"]
-
                 recording = rec.AcceptWaveform(audio_chunk)
                 
                 if recording:
                     result = json.loads(rec.Result())
+                    processed_text = tp.process_text(result["text"])  # extrai o campo "text" do resultado da transcrição
+                    refined_processed_text = tp.get_refined_processed_text(processed_text)
+                    processed_audio_result.append(refined_processed_text)
+                    
                     print(f"\n[RECONHECIMENTO] Texto reconhecido: {result['text']}")
+                    print("[PROCESSAMENTO] Resultado:", processed_text)
+                    print(f"[PROCESSAMENTO REFINADO] Resultado: {refined_processed_text}")
             
 
     except WebSocketDisconnect:
@@ -68,54 +73,34 @@ async def receive_audio(websocket: WebSocket):
 
 @app.websocket("/ws/get-processed-audio")
 async def get_last_transcription(websocket: WebSocket):
-    global last_wav_filename, SAMPLE_RATE, model
+    global SAMPLE_RATE, processed_audio_result
 
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
 
-    # wf = wave.open(last_wav_filename, "rb")
-    wf = wave.open("audio_recordings/rec_20260106_103532.wav", "rb")
-    rec = KaldiRecognizer(model, wf.getframerate())
-    results = []
 
     try:
-        audio_processed = False
         while True:
+            audio_processed = len(processed_audio_result) > 0
+            
             if not audio_processed:
                 await websocket.send_json({"status": "processing"})
 
-            audio_data = wf.readframes(SAMPLE_RATE)
-
-            if len(audio_data) == 0:
-                print("\n[INFO] Fim do arquivo de áudio alcançado.")
-                break
-
-            if rec.AcceptWaveform(audio_data):
-                result = json.loads(rec.Result())
-                processed_text = tp.process_text(
-                    result["text"]
-                )  # extrai o campo "text" do resultado da transcrição
-                refined_processed_text = tp.get_refined_processed_text(processed_text)
-
-                print(f"\n[TRANSCRIÇÃO] Texto: {result['text']}")
-                print("[PROCESSAMENTO] Resultado:", processed_text)
-                print(f"[PROCESSAMENTO REFINADO] Resultado: {refined_processed_text}")
-                results.append(refined_processed_text)
-                await websocket.send_json(
-                    {
-                        "status": "processed",
-                        "intent": refined_processed_text.intent,
-                        "entities": refined_processed_text.entities,
-                        "action": refined_processed_text.action,
-                    }
-                )
+            
+            await websocket.send_json(
+                {
+                    "status": "processed",
+                    "intent": processed_audio_result[0].intent, # type: ignore
+                    "entities": processed_audio_result[0].entities, # type: ignore
+                    "action": processed_audio_result[0].action, # type: ignore
+                }
+            )
     except WebSocketDisconnect:
         print("\nCliente desconectado")
     except Exception as e:
         print(f"\nErro: {e}")
     finally:
         pass
-        #await websocket.send_json({"results": results})
 
 
 if __name__ == "__main__":
