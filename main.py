@@ -3,14 +3,11 @@ import datetime, uvicorn, json, os, wave, time
 from vosk import Model, KaldiRecognizer
 from fastapi.middleware.cors import CORSMiddleware
 from ml.text_processor import TextProcessor
+from constants import SAMPLE_RATE, ml_vosk_model_path
 
-SAMPLE_RATE = 16000
-AUDIO_DIR = "audio_recordings"
-os.makedirs(AUDIO_DIR, exist_ok=True)
-model = Model("ml/models/vosk-model-en-us-0.22-lgraph")
+model = Model(ml_vosk_model_path)
 rec = KaldiRecognizer(model, SAMPLE_RATE)
 app = FastAPI()
-last_wav_file: str
 tp = TextProcessor()
 tp.train()
 processed_audio_result = []
@@ -61,7 +58,6 @@ async def receive_audio(websocket: WebSocket):
                     print(f"\n[RECONHECIMENTO] Texto reconhecido: {result['text']}")
                     print("[PROCESSAMENTO] Resultado:", processed_text)
                     print(f"[PROCESSAMENTO REFINADO] Resultado: {refined_processed_text}")
-            
 
     except WebSocketDisconnect:
         print("\n[WebSocketDisconnect] Cliente desconectado.")
@@ -73,11 +69,10 @@ async def receive_audio(websocket: WebSocket):
 
 @app.websocket("/ws/get-processed-audio")
 async def get_last_transcription(websocket: WebSocket):
-    global SAMPLE_RATE, processed_audio_result
+    global processed_audio_result
 
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
-
 
     try:
         while True:
@@ -85,16 +80,26 @@ async def get_last_transcription(websocket: WebSocket):
             
             if not audio_processed:
                 await websocket.send_json({"status": "processing"})
-
+                continue
             
-            await websocket.send_json(
-                {
-                    "status": "processed",
-                    "intent": processed_audio_result[0].intent, # type: ignore
-                    "entities": processed_audio_result[0].entities, # type: ignore
-                    "action": processed_audio_result[0].action, # type: ignore
-                }
-            )
+            if len(processed_audio_result) == 0:
+                await websocket.send_json({"status": "no_data"})
+                continue
+
+            print(f"\nEnviando {len(processed_audio_result)} resultados processados ao cliente.")
+            
+            for result in processed_audio_result:
+                await websocket.send_json(
+                    {
+                        "status": "processed",
+                        "intent": result.intent, 
+                        "entities": result.entities, 
+                        "action": result.action,
+                    }
+                )
+                
+                processed_audio_result = []
+
     except WebSocketDisconnect:
         print("\nCliente desconectado")
     except Exception as e:
