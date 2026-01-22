@@ -79,10 +79,6 @@ async def get_last_transcription(websocket: WebSocket):
                 result = await asyncio.wait_for(trascrip_queue.get(), timeout=1.0)
                 
                 print(f"\nEnviando resultado processado ao cliente.")
-
-                # if not result:
-                #     await websocket.send_json({"status": "processing"})
-                #     continue
                 
                 await websocket.send_json({
                     "status": "processed",
@@ -93,7 +89,6 @@ async def get_last_transcription(websocket: WebSocket):
                 
             except asyncio.TimeoutError:
                 pass
-                #await websocket.send_json({"status": "processing"})
 
     except WebSocketDisconnect:
         print("\nCliente desconectado")
