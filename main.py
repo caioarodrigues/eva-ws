@@ -1,19 +1,16 @@
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
-import datetime, uvicorn, json, os, wave, time
+import datetime, uvicorn, json, os, wave, time, asyncio
 from vosk import Model, KaldiRecognizer
 from fastapi.middleware.cors import CORSMiddleware
 from ml.text_processor import TextProcessor
+from constants import SAMPLE_RATE, ml_vosk_model_path
 
-SAMPLE_RATE = 16000
-AUDIO_DIR = "audio_recordings"
-os.makedirs(AUDIO_DIR, exist_ok=True)
-model = Model("ml/models/vosk-model-en-us-0.22-lgraph")
+model = Model(ml_vosk_model_path)
 rec = KaldiRecognizer(model, SAMPLE_RATE)
 app = FastAPI()
-last_wav_file: str
 tp = TextProcessor()
 tp.train()
-processed_audio_result = []
+trascrip_queue = asyncio.Queue()
 
 app.add_middleware(
     CORSMiddleware,
@@ -31,7 +28,7 @@ async def receive_audio(websocket: WebSocket):
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
 
-    global rec, processed_audio_result
+    global rec, trascrip_queue
     
     try:
         while True:
@@ -56,12 +53,12 @@ async def receive_audio(websocket: WebSocket):
                     result = json.loads(rec.Result())
                     processed_text = tp.process_text(result["text"])  # extrai o campo "text" do resultado da transcrição
                     refined_processed_text = tp.get_refined_processed_text(processed_text)
-                    processed_audio_result.append(refined_processed_text)
+                    
+                    asyncio.create_task(trascrip_queue.put(refined_processed_text))
                     
                     print(f"\n[RECONHECIMENTO] Texto reconhecido: {result['text']}")
                     print("[PROCESSAMENTO] Resultado:", processed_text)
                     print(f"[PROCESSAMENTO REFINADO] Resultado: {refined_processed_text}")
-            
 
     except WebSocketDisconnect:
         print("\n[WebSocketDisconnect] Cliente desconectado.")
@@ -73,35 +70,30 @@ async def receive_audio(websocket: WebSocket):
 
 @app.websocket("/ws/get-processed-audio")
 async def get_last_transcription(websocket: WebSocket):
-    global SAMPLE_RATE, processed_audio_result
-
     await websocket.accept()
     print(f"Cliente conectado: {websocket.client}")
 
-
     try:
         while True:
-            audio_processed = len(processed_audio_result) > 0
-            
-            if not audio_processed:
-                await websocket.send_json({"status": "processing"})
-
-            
-            await websocket.send_json(
-                {
+            try:
+                result = await asyncio.wait_for(trascrip_queue.get(), timeout=1.0)
+                
+                print(f"\nEnviando resultado processado ao cliente.")
+                
+                await websocket.send_json({
                     "status": "processed",
-                    "intent": processed_audio_result[0].intent, # type: ignore
-                    "entities": processed_audio_result[0].entities, # type: ignore
-                    "action": processed_audio_result[0].action, # type: ignore
-                }
-            )
+                    "intent": result.intent, 
+                    "entities": result.entities, 
+                    "action": result.action,
+                })
+                
+            except asyncio.TimeoutError:
+                pass
+
     except WebSocketDisconnect:
         print("\nCliente desconectado")
     except Exception as e:
         print(f"\nErro: {e}")
-    finally:
-        pass
-
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8888)
