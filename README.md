@@ -4,6 +4,8 @@ Este projeto implementa um servidor backend assíncrono em **Python** utilizando
 
 O sistema utiliza o modelo de linguagem inglês (`vosk-model-en-us-0.22-lgraph`) e opera em uma arquitetura distribuída para receber de um cliente IoT (como ESP32) o sinal de áudio.
 
+O firmware que será executando dentro do projeto desse sistema embarcado está neste outro repositório: https://github.com/caioarodrigues/eva-firmware
+
 ## 🚀 Funcionalidades
 
 * **Streaming de Áudio em Tempo Real:** Websocket dedicado (`/ws`) para recebimento contínuo de áudio.
